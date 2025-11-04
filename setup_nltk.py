@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
-"""
-Setup script to download required NLTK data
-"""
 
 import nltk
 import ssl
 
 def setup_nltk():
-    """Download required NLTK data"""
     try:
-        # Handle SSL certificate issues
         try:
             _create_unverified_https_context = ssl._create_unverified_context
         except AttributeError:

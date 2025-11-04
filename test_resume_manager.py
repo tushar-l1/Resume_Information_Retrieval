@@ -1,24 +1,18 @@
 #!/usr/bin/env python3
-"""
-Test script for ResumeManager class with Kaggle data
-"""
 
 from src.resume_manager import ResumeManager
 
 def test_resume_manager():
-    """Test the ResumeManager functionality"""
     manager = ResumeManager()
     
     print("Testing ResumeManager with Kaggle structured data...")
     print("="*60)
     
-    # Load data
     manager.load_data()
     
     print(f"\nTotal resumes loaded: {manager.get_resume_count()}")
     print("="*60)
     
-    # Show first few resumes
     resumes = manager.get_all_resumes()
     for i, resume in enumerate(resumes[:3]):
         print(f"\nResume {i+1} (ID: {resume['id']}):")

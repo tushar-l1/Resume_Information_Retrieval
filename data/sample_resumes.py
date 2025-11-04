@@ -1,7 +1,3 @@
-"""
-Sample resume data for demonstration
-"""
-
 SAMPLE_RESUMES = [
     {
         "id": "resume_001",

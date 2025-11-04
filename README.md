@@ -181,23 +181,7 @@ After exploring this project, you will understand:
 4. **Cosine similarity** for measuring document similarity
 5. **Practical NLP applications** in recruitment and matching systems
 
-## 🚀 Future Enhancements
 
-Potential improvements for advanced learning:
-- **Deep Learning**: Use word embeddings (Word2Vec, BERT)
-- **Advanced NLP**: Named entity recognition, sentiment analysis
-- **Web Interface**: Flask/Django web application
-- **Database Integration**: PostgreSQL or MongoDB storage
-- **API Development**: RESTful API for integration
-- **Machine Learning**: Classification models for job categories
-
-## 📝 License
-
-This project is created for educational purposes. Feel free to use and modify for learning and teaching NLP concepts.
-
-## 🤝 Contributing
-
-This is an educational project. Suggestions for improvements or additional features that enhance learning are welcome!
 
 ---
 

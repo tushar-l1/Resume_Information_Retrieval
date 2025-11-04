@@ -1,7 +1,3 @@
-"""
-Sample job posting data for demonstration
-"""
-
 SAMPLE_JOBS = [
     {
         "id": "job_001",

@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""
-Smart Resume-Job Matching Search Engine - Complete Demo
-This script demonstrates all the key features of the system
-"""
 
 import sys
 import os
@@ -14,30 +10,25 @@ from src.job_manager import JobManager
 from src.matching_engine import MatchingEngine
 
 def print_header(title):
-    """Print a formatted header"""
     print("\n" + "=" * 70)
     print(f"🎯 {title}")
     print("=" * 70)
 
 def print_section(title):
-    """Print a formatted section header"""
     print(f"\n📋 {title}")
     print("-" * 50)
 
 def demo_system_initialization():
-    """Demonstrate system initialization"""
     print_header("SMART RESUME-JOB MATCHING SEARCH ENGINE DEMO")
     
     print("🚀 Initializing the system...")
     
-    # Initialize CLI
     cli = CLIInterface()
     cli.initialize_system()
     
     return cli
 
 def demo_data_overview(cli):
-    """Demonstrate data overview"""
     print_section("DATA OVERVIEW")
     
     resumes = cli.resume_manager.get_all_resumes()
@@ -46,7 +37,6 @@ def demo_data_overview(cli):
     print(f"📄 Total Resumes: {len(resumes)}")
     print(f"💼 Total Job Postings: {len(jobs)}")
     
-    # Show sample resumes
     print("\n📄 Sample Resumes:")
     for i, resume in enumerate(resumes[:5], 1):
         category = resume.get('metadata', {}).get('category', 'Professional')
@@ -61,15 +51,11 @@ def demo_data_overview(cli):
         print(f"     Skills: {skills_preview}...")
 
 def demo_matching_functionality(cli):
-    """Demonstrate the core matching functionality"""
     print_section("RESUME-JOB MATCHING DEMONSTRATION")
     
     resumes = cli.resume_manager.get_all_resumes()
     
-    # Demo with different types of resumes
     demo_resumes = []
-    
-    # Find resumes with different characteristics
     for resume in resumes:
         skills = resume['skills']
         if any('python' in skill.lower() or 'data' in skill.lower() for skill in skills):
@@ -82,7 +68,6 @@ def demo_matching_functionality(cli):
             demo_resumes.append(('Software Developer', resume))
             break
     
-    # If we don't have specific types, just use first two
     if len(demo_resumes) < 2:
         demo_resumes = [('Professional', resumes[0]), ('Professional', resumes[1])]
     
@@ -103,7 +88,6 @@ def demo_matching_functionality(cli):
             print("❌ No matches found")
 
 def demo_detailed_analysis(cli):
-    """Demonstrate detailed match analysis"""
     print_section("DETAILED MATCH ANALYSIS")
     
     resumes = cli.resume_manager.get_all_resumes()
@@ -111,7 +95,6 @@ def demo_detailed_analysis(cli):
         print("❌ No resumes available for detailed analysis")
         return
     
-    # Get the first resume and its best match
     test_resume = resumes[0]
     matches = cli.matching_engine.find_matches(test_resume['id'], top_k=1)
     
@@ -124,7 +107,6 @@ def demo_detailed_analysis(cli):
     print(f"🔍 Detailed Analysis for Resume: {test_resume['id']}")
     print(f"💼 Best Job Match: {best_match['job_title']} at {best_match['company']}")
     
-    # Get detailed explanation
     explanation = cli.matching_engine.explain_match(test_resume['id'], best_match['job_id'])
     
     print(f"\n📊 Match Analysis:")
@@ -146,7 +128,6 @@ def demo_detailed_analysis(cli):
         print(f"   {i}. {keyword}")
 
 def demo_system_statistics(cli):
-    """Demonstrate system statistics and capabilities"""
     print_section("SYSTEM STATISTICS & CAPABILITIES")
     
     stats = cli.matching_engine.get_statistics()
@@ -168,7 +149,6 @@ def demo_system_statistics(cli):
     print("   ✅ Kaggle Dataset Integration")
 
 def demo_nlp_concepts(cli):
-    """Demonstrate the NLP concepts being used"""
     print_section("NLP & INFORMATION RETRIEVAL CONCEPTS DEMONSTRATED")
     
     print("📚 Educational Value - This system demonstrates:")
@@ -199,7 +179,6 @@ def demo_nlp_concepts(cli):
     print("   • Automated recruitment assistance")
 
 def demo_interactive_features():
-    """Demonstrate how to use the interactive features"""
     print_section("INTERACTIVE FEATURES AVAILABLE")
     
     print("🖥️  Command-Line Interface Features:")
@@ -216,27 +195,19 @@ def demo_interactive_features():
     print(f"   python test_complete_system.py")
 
 def main():
-    """Run the complete demonstration"""
     try:
-        # Initialize system
         cli = demo_system_initialization()
         
-        # Show data overview
         demo_data_overview(cli)
         
-        # Demonstrate matching
         demo_matching_functionality(cli)
         
-        # Show detailed analysis
         demo_detailed_analysis(cli)
         
-        # Show statistics
         demo_system_statistics(cli)
         
-        # Explain NLP concepts
         demo_nlp_concepts(cli)
         
-        # Show interactive features
         demo_interactive_features()
         
         print_header("DEMONSTRATION COMPLETE")
